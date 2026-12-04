@@ -7,6 +7,7 @@ import {
   priceShort,
   publicOgImageUrl,
 } from '@/lib/video';
+import { fetchCommissionRate } from '@/lib/pricing';
 import { USER_APP_STORE_ID } from '@/lib/stores';
 import VideoPlayer from './VideoPlayer';
 import AppCtas from './AppCtas';
@@ -21,7 +22,7 @@ type Params = { params: Promise<{ videoId: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { videoId } = await params;
-  const video = await fetchVideo(videoId);
+  const [video, rate] = await Promise.all([fetchVideo(videoId), fetchCommissionRate()]);
   // Canonical = source réelle si clone démo (évite OG / Smart Banner sur demo-preview).
   const canonicalId =
     videoId.startsWith("afrobite-demo-preview-") && video?.demoSourceVideoId
@@ -46,7 +47,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const dish = video.dishName || 'Plat';
   const resto = video.restaurantName || 'AfroBite';
   const title = `${dish} — ${resto} | AfroBite`;
-  const price = priceLabel(video.price);
+  const price = priceLabel(video.price, rate);
   const description = [price, dish, resto].filter(Boolean).join(' · ');
   const image = publicOgImageUrl(canonicalId);
 
@@ -261,7 +262,7 @@ html,body{margin:0;padding:0;background:#000}
 
 export default async function VideoPage({ params }: Params) {
   const { videoId } = await params;
-  const video = await fetchVideo(videoId);
+  const [video, rate] = await Promise.all([fetchVideo(videoId), fetchCommissionRate()]);
 
   // Clones démo UNIQUEMENT (jamais une vraie vidéo) → UUID source.
   if (
@@ -289,8 +290,8 @@ export default async function VideoPage({ params }: Params) {
     );
   }
 
-  const price = priceLabel(video.price);
-  const priceMini = priceShort(video.price);
+  const price = priceLabel(video.price, rate);
+  const priceMini = priceShort(video.price, rate);
   const dish = video.dishName || 'Plat AfroBite';
   const thumb = video.posterUrl;
 

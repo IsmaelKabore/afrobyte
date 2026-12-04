@@ -5,6 +5,7 @@ import {
   fetchDish,
   publicDishOgImageUrl,
 } from '@/lib/dish';
+import { fetchCommissionRate } from '@/lib/pricing';
 import { USER_APP_STORE_ID } from '@/lib/stores';
 import DishOpenButton from './DishOpenButton';
 import DishOpenPrompt from './DishOpenPrompt';
@@ -18,7 +19,7 @@ type Params = {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { restaurantId, dishId } = await params;
-  const dish = await fetchDish(restaurantId, dishId);
+  const [dish, rate] = await Promise.all([fetchDish(restaurantId, dishId), fetchCommissionRate()]);
   const canonical = `${SITE}/plat/${restaurantId}/${dishId}`;
   const appBanner = `app-id=${USER_APP_STORE_ID}, app-argument=${canonical}`;
 
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const name = dish.name || 'Plat';
   const resto = dish.restaurantName || 'AfroBite';
   const title = `${name} — ${resto} | AfroBite`;
-  const price = dishPriceLabel(dish.price);
+  const price = dishPriceLabel(dish.price, rate);
   const description = [price, name, resto].filter(Boolean).join(' · ');
   const image = publicDishOgImageUrl(restaurantId, dishId);
 
@@ -168,7 +169,7 @@ html,body{margin:0;padding:0;background:#0f0f14;color:#fff}
 
 export default async function DishPage({ params }: Params) {
   const { restaurantId, dishId } = await params;
-  const dish = await fetchDish(restaurantId, dishId);
+  const [dish, rate] = await Promise.all([fetchDish(restaurantId, dishId), fetchCommissionRate()]);
 
   if (!dish) {
     return (
@@ -188,7 +189,7 @@ export default async function DishPage({ params }: Params) {
     );
   }
 
-  const price = dishPriceLabel(dish.price);
+  const price = dishPriceLabel(dish.price, rate);
   const name = dish.name || 'Plat AfroBite';
   const thumb = dish.imageUrl;
 

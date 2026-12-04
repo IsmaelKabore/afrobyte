@@ -78,11 +78,11 @@ export function publicOgImageUrl(videoId: string): string {
   return `https://afrobite.app/api/og/${encodeURIComponent(videoId)}`;
 }
 
-/** Prix client (base Firestore + 5 %, arrondi 100). */
-export function priceLabel(price: number | null): string | null {
-  return customerPriceLabel(price);
+/** Prix client (base Firestore + marge AfroBite, arrondi 100). */
+export function priceLabel(price: number | null, rate?: number): string | null {
+  return customerPriceLabel(price, rate);
 }
 
-export function priceShort(price: number | null): string | null {
-  return customerPriceShort(price);
+export function priceShort(price: number | null, rate?: number): string | null {
+  return customerPriceShort(price, rate);
 }

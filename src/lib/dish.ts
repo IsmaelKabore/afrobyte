@@ -90,7 +90,7 @@ export function publicDishOgImageUrl(
   );
 }
 
-/** Prix client (base Firestore + 5 %, arrondi 100) — jamais le prix resto brut. */
-export function dishPriceLabel(price: number | null): string | null {
-  return customerPriceLabel(price);
+/** Prix client (base Firestore + marge AfroBite, arrondi 100) — jamais le prix resto brut. */
+export function dishPriceLabel(price: number | null, rate?: number): string | null {
+  return customerPriceLabel(price, rate);
 }
