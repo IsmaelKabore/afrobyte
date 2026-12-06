@@ -1,0 +1,12 @@
+.lv-steps { position: relative; z-index: 2; max-width: 420px; }
+.lv-steps ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.lv-steps li {
+  display: flex; align-items: center; gap: 14px; padding: 14px 16px;
+  border-radius: 16px; background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(212, 160, 23, 0.25); font-size: 17px; color: #f3ede0;
+}
+.lv-num {
+  flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--gold); color: #120d08; font-weight: 800;
+}
+.lv-after { margin-top: 16px; font-size: 14px; line-height: 1.5; color: #bdb6a8; }

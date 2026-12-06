@@ -23,8 +23,8 @@ export const STORE_LINKS: Record<StoreKey, string | null> = {
     "https://play.google.com/store/apps/details?id=com.afrobite.android&pcampaignid=web_share",
   "restaurant-ios": null,
   "restaurant-android": null,
-  "delivery-ios": null,
-  "delivery-android": null,
+  "delivery-ios": "https://apps.apple.com/app/afrobite-livreur/id6775748338",
+  "delivery-android": "https://play.google.com/store/apps/details?id=apps.artcom.foodtok.delivery",
 };
 
 export type NavLink = { href: string; label: string };
